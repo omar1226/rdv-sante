@@ -1,0 +1,78 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <div class="d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Réserver un rendez-vous</h5>
+            <span *ngIf="medecin" class="badge bg-light text-primary">Médecin #{{ medecin.id }}</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+
+          <!-- Info médecin -->
+          <div *ngIf="medecin" class="mb-3">
+            <h6 class="mb-1">{{ medecin.name }}</h6>
+            <div class="text-muted">
+              <span class="me-3"><i class="bi bi-hospital"></i> {{ medecin.specialite }}</span>
+              <span><i class="bi bi-geo-alt"></i> {{ medecin.ville }}</span>
+            </div>
+            <hr>
+          </div>
+
+          <!-- Formulaire -->
+          <form (ngSubmit)="valider()" class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">Date</label>
+              <input class="form-control" type="date" [(ngModel)]="date" name="date" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Heure</label>
+              <input class="form-control" type="time" [(ngModel)]="heure" name="heure" required>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Mode de paiement</label>
+              <select class="form-select" [(ngModel)]="mode" name="mode">
+                <option value="en_ligne">Paiement en ligne (simulé)</option>
+                <option value="cabinet">Paiement au cabinet</option>
+              </select>
+              <div class="form-text">
+                En ligne : vous serez redirigé vers l’étape de paiement. Au cabinet : règlement sur place.
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="alert alert-info d-flex align-items-center mb-0" role="alert">
+                <div>
+                  Montant de la consultation : <strong>20 000 XOF</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end">
+              <button type="submit"
+                      class="btn btn-primary"
+                      [disabled]="!date || !heure || saving || !medecin">
+                <span *ngIf="!saving">Confirmer le rendez-vous</span>
+                <span *ngIf="saving" class="spinner-border spinner-border-sm me-2"></span>
+                <span *ngIf="saving">Enregistrement…</span>
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+      <!-- Chargement médecin -->
+      <div *ngIf="!medecin" class="text-center text-muted mt-3">
+        Chargement des informations du médecin…
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <!-- Chargement -->
+      <div *ngIf="!rdv" class="text-center text-muted my-5">
+        <div class="spinner-border me-2"></div> Chargement du récapitulatif…
+      </div>
+
+      <!-- Contenu -->
+      <div *ngIf="rdv" class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+          <div class="d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Récapitulatif du rendez-vous</h5>
+            <span class="badge bg-light text-info">Réf: RDV-{{ rdv.id }}</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <h6 class="fw-semibold mb-3">Informations patient</h6>
+          <p class="mb-1"><b>Nom :</b> {{ rdv.patientName }}</p>
+
+          <h6 class="fw-semibold mt-4 mb-3">Informations médecin</h6>
+          <p class="mb-1"><b>Médecin :</b> {{ rdv.medecinName }}</p>
+          <p class="mb-1"><b>Spécialité :</b> {{ rdv.specialite }}</p>
+
+          <h6 class="fw-semibold mt-4 mb-3">Détails du rendez-vous</h6>
+          <div class="row mb-2">
+            <div class="col-md-6">
+              <p><b>Date :</b> {{ rdv.date }}</p>
+            </div>
+            <div class="col-md-6">
+              <p><b>Heure :</b> {{ rdv.heure }}</p>
+            </div>
+          </div>
+          <p><b>Statut :</b>
+            <span class="badge"
+                  [ngClass]="{
+                'bg-success': rdv.statut==='confirme',
+                'bg-danger': rdv.statut==='refuse',
+                'bg-warning text-dark': rdv.statut==='en_attente'
+              }">
+              {{ rdv.statut }}
+            </span>
+          </p>
+          <p><b>Paiement :</b>
+            <span class="badge"
+                  [ngClass]="{
+                'bg-success': rdv.statut_paiement==='paye',
+                'bg-secondary': rdv.statut_paiement!=='paye'
+              }">
+              {{ rdv.statut_paiement }}
+            </span>
+          </p>
+
+          <div class="alert alert-info d-flex justify-content-between align-items-center mt-3">
+            <span>Montant</span>
+            <strong>{{ rdv.montant }} XOF</strong>
+          </div>
+
+          <div class="mt-4 d-flex justify-content-end">
+            <button class="btn btn-outline-primary" (click)="telecharger()">
+              <i class="bi bi-download me-1"></i> Télécharger le justificatif PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="container">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0">Trouver un médecin</h4>
+  </div>
+
+  <!-- Filtres -->
+  <div class="row g-2 mb-3">
+    <div class="col-md-4">
+      <input class="form-control" [(ngModel)]="q" placeholder="Recherche par nom" (input)="load()" />
+    </div>
+    <div class="col-md-4">
+      <input class="form-control" [(ngModel)]="spec" placeholder="Spécialité" (input)="load()" />
+    </div>
+    <div class="col-md-4">
+      <input class="form-control" [(ngModel)]="ville" placeholder="Ville" (input)="load()" />
+    </div>
+  </div>
+
+  <!-- Résultats -->
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead class="table-light">
+      <tr>
+        <th style="min-width:220px">Nom</th>
+        <th>Spécialité</th>
+        <th>Ville</th>
+        <th class="text-end">Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let m of medecins">
+        <td>
+          <div class="fw-semibold">{{ m.name }}</div>
+          <div class="text-muted small">ID: {{ m.id }}</div>
+        </td>
+        <td>{{ m.specialite }}</td>
+        <td>
+          <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ m.ville }}</span>
+        </td>
+        <td class="text-end">
+          <button class="btn btn-primary btn-sm" (click)="reserver(m)">
+            Prendre rendez-vous
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="medecins.length === 0">
+        <td colspan="4" class="text-center text-muted py-4">
+          Aucun médecin trouvé pour ces filtres.
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <!-- Chargement -->
+      <div *ngIf="loading" class="text-center text-muted my-5">
+        <div class="spinner-border me-2"></div> Chargement du paiement…
+      </div>
+
+      <!-- Contenu -->
+      <div *ngIf="!loading && rdv" class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+          <div class="d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Paiement de la consultation</h5>
+            <span class="badge bg-light text-success">Réf: RDV-{{ rdv.id }}</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- Récap RDV -->
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <div class="small text-muted">Médecin</div>
+              <div class="fw-semibold">{{ rdv.medecinName }}</div>
+              <div class="text-muted small">{{ rdv.specialite }}</div>
+            </div>
+            <div class="col-md-3">
+              <div class="small text-muted">Date</div>
+              <div class="fw-semibold">{{ rdv.date }}</div>
+            </div>
+            <div class="col-md-3">
+              <div class="small text-muted">Heure</div>
+              <div class="fw-semibold">{{ rdv.heure }}</div>
+            </div>
+          </div>
+
+          <div class="alert alert-info d-flex justify-content-between align-items-center">
+            <span>Montant à payer</span>
+            <strong>{{ rdv.montant }} XOF</strong>
+          </div>
+
+          <!-- Formulaire carte (simulation) -->
+          <form (ngSubmit)="payer()" class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Numéro de carte</label>
+              <input class="form-control" [(ngModel)]="card" name="card" placeholder="4242 4242 4242 4242" required>
+              <div class="form-text">Exemple de test : 4242 4242 4242 4242</div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Expiration</label>
+              <input class="form-control" [(ngModel)]="exp" name="exp" placeholder="MM/AA" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">CVC</label>
+              <input class="form-control" [(ngModel)]="cvc" name="cvc" placeholder="123" required>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end">
+              <button type="submit" class="btn btn-success">
+                Payer maintenant
+              </button>
+            </div>
+          </form>
+
+          <div class="text-muted small mt-3">
+            Le paiement est simulé : aucune transaction réelle n’est effectuée. Vous serez redirigé vers le récapitulatif.
+          </div>
+        </div>
+      </div>
+
+      <!-- Erreur ou RDV introuvable -->
+      <div *ngIf="!loading && !rdv" class="alert alert-danger mt-4">
+        Impossible de charger le rendez-vous. Merci de réessayer.
+      </div>
+
+    </div>
+  </div>
+</div>

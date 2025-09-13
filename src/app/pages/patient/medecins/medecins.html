@@ -31,7 +31,8 @@
       <tr *ngFor="let m of medecins">
         <td>
           <div class="fw-semibold">{{ m.name }}</div>
-          <div class="text-muted small">ID: {{ m.id }}</div>
+          <!-- ID masqué à l'écran -->
+          <!-- <div class="text-muted small">ID: {{ m.id }}</div> -->
         </td>
         <td>{{ m.specialite }}</td>
         <td>
@@ -43,6 +44,7 @@
           </button>
         </td>
       </tr>
+
       <tr *ngIf="medecins.length === 0">
         <td colspan="4" class="text-center text-muted py-4">
           Aucun médecin trouvé pour ces filtres.

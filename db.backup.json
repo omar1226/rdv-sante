@@ -1,0 +1,291 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "role": "patient",
+      "email": "papeomar.gueye@gmail.com",
+      "password": "1234",
+      "name": "Pape Omar Gueye"
+    },
+    {
+      "id": "2",
+      "role": "patient",
+      "email": "fatou.ndiaye@gmail.com",
+      "password": "1234",
+      "name": "Fatou Ndiaye"
+    },
+    {
+      "id": "3",
+      "role": "patient",
+      "email": "ibrahima.ba@gmail.com",
+      "password": "1234",
+      "name": "Ibrahima Ba"
+    },
+    {
+      "id": "4",
+      "role": "medecin",
+      "email": "ndiaye.dermato@gmail.com",
+      "password": "1234",
+      "name": "Dr. Ndiaye"
+    },
+    {
+      "id": "5",
+      "role": "medecin",
+      "email": "diop.cardio@gmail.com",
+      "password": "1234",
+      "name": "Dr. Diop"
+    },
+    {
+      "id": "6",
+      "role": "medecin",
+      "email": "fall.ophtalmo@gmail.com",
+      "password": "1234",
+      "name": "Dr. Fall"
+    },
+    {
+      "id": "7",
+      "role": "medecin",
+      "email": "sow.pediatre@gmail.com",
+      "password": "1234",
+      "name": "Dr. Sow"
+    },
+    {
+      "id": "8",
+      "role": "admin",
+      "email": "admin.rdv@gmail.com",
+      "password": "1234",
+      "name": "Administrateur"
+    },
+    {
+      "id": "e930",
+      "name": "Falilou Ndiaye",
+      "email": "falilou.ndiaye@gmail.com",
+      "password": "1234",
+      "role": "patient"
+    }
+  ],
+  "medecins": [
+    {
+      "id": "4",
+      "name": "Dr. Ndiaye",
+      "specialite": "Dermatologie",
+      "ville": "Dakar"
+    },
+    {
+      "id": "5",
+      "name": "Dr. Diop",
+      "specialite": "Cardiologie",
+      "ville": "Thiès"
+    },
+    {
+      "id": "6",
+      "name": "Dr. Fall",
+      "specialite": "Ophtalmologie",
+      "ville": "Saint-Louis"
+    },
+    {
+      "id": "7",
+      "name": "Dr. Sow",
+      "specialite": "Pédiatrie",
+      "ville": "Kaolack"
+    }
+  ],
+  "rdvs": [
+    {
+      "id": "1",
+      "patientId": 1,
+      "patientName": "Pape Omar Gueye",
+      "medecinId": 4,
+      "medecinName": "Dr. Ndiaye",
+      "specialite": "Dermatologie",
+      "date": "2025-08-28",
+      "heure": "10:00",
+      "statut": "confirme",
+      "statut_paiement": "paye",
+      "mode_paiement": "en_ligne",
+      "montant": 20000
+    },
+    {
+      "id": "2",
+      "patientId": 2,
+      "patientName": "Fatou Ndiaye",
+      "medecinId": 5,
+      "medecinName": "Dr. Diop",
+      "specialite": "Cardiologie",
+      "date": "2025-08-29",
+      "heure": "15:30",
+      "statut": "en_attente",
+      "statut_paiement": "en_attente",
+      "mode_paiement": "en_ligne",
+      "montant": 25000
+    },
+    {
+      "id": "3",
+      "patientId": 3,
+      "patientName": "Ibrahima Ba",
+      "medecinId": 6,
+      "medecinName": "Dr. Fall",
+      "specialite": "Ophtalmologie",
+      "date": "2025-08-27",
+      "heure": "09:00",
+      "statut": "refuse",
+      "statut_paiement": "en_attente",
+      "mode_paiement": "cabinet",
+      "montant": 18000
+    },
+    {
+      "id": "4",
+      "patientId": 1,
+      "patientName": "Pape Omar Gueye",
+      "medecinId": 7,
+      "medecinName": "Dr. Sow",
+      "specialite": "Pédiatrie",
+      "date": "2025-09-01",
+      "heure": "11:15",
+      "statut": "en_attente",
+      "statut_paiement": "cabinet",
+      "mode_paiement": "cabinet",
+      "montant": 15000
+    },
+    {
+      "id": "b3e0",
+      "patientId": "1",
+      "patientName": "Pape Omar Gueye",
+      "medecinId": "4",
+      "medecinName": "Dr. Ndiaye",
+      "specialite": "Dermatologie",
+      "date": "2025-08-31",
+      "heure": "08:00",
+      "statut": "confirme",
+      "statut_paiement": "paye",
+      "montant": 20000,
+      "mode_paiement": "en_ligne"
+    },
+    {
+      "id": "959d",
+      "patientId": "1",
+      "patientName": "Pape Omar Gueye",
+      "medecinId": "4",
+      "medecinName": "Dr. Ndiaye",
+      "specialite": "Dermatologie",
+      "date": "2025-08-30",
+      "heure": "12:00",
+      "statut": "confirme",
+      "statut_paiement": "paye",
+      "montant": 20000,
+      "mode_paiement": "en_ligne"
+    },
+    {
+      "id": "3d96",
+      "patientId": "1",
+      "patientName": "Pape Omar Gueye",
+      "medecinId": "6",
+      "medecinName": "Dr. Fall",
+      "specialite": "Ophtalmologie",
+      "date": "2025-09-09",
+      "heure": "15:33",
+      "statut": "confirme",
+      "statut_paiement": "paye",
+      "montant": 20000,
+      "mode_paiement": "en_ligne"
+    },
+    {
+      "id": "1127",
+      "patientId": "1",
+      "patientName": "Pape Omar Gueye",
+      "medecinId": "6",
+      "medecinName": "Dr. Fall",
+      "specialite": "Ophtalmologie",
+      "date": "2025-09-05",
+      "heure": "08:30",
+      "statut": "en_attente",
+      "statut_paiement": "cabinet",
+      "montant": 20000,
+      "mode_paiement": "cabinet"
+    },
+    {
+      "id": "a5e4",
+      "patientId": "1",
+      "patientName": "Pape Omar Gueye",
+      "medecinId": "7",
+      "medecinName": "Dr. Sow",
+      "specialite": "Pédiatrie",
+      "date": "2025-09-13",
+      "heure": "12:00",
+      "statut": "confirme",
+      "statut_paiement": "paye",
+      "montant": 20000,
+      "mode_paiement": "en_ligne"
+    },
+    {
+      "id": "6009",
+      "patientId": "3",
+      "patientName": "Ibrahima Ba",
+      "medecinId": "6",
+      "medecinName": "Dr. Fall",
+      "specialite": "Ophtalmologie",
+      "date": "2025-09-12",
+      "heure": "10:30",
+      "statut": "confirme",
+      "statut_paiement": "cabinet",
+      "montant": 20000,
+      "mode_paiement": "cabinet"
+    },
+    {
+      "id": "6fca",
+      "patientId": "3",
+      "patientName": "Ibrahima Ba",
+      "medecinId": "5",
+      "medecinName": "Dr. Diop",
+      "specialite": "Cardiologie",
+      "date": "2025-09-12",
+      "heure": "12:00",
+      "statut": "en_attente",
+      "statut_paiement": "cabinet",
+      "montant": 20000,
+      "mode_paiement": "cabinet"
+    },
+    {
+      "id": "a1fc",
+      "patientId": "1",
+      "patientName": "Pape Omar Gueye",
+      "medecinId": "6",
+      "medecinName": "Dr. Fall",
+      "specialite": "Ophtalmologie",
+      "date": "2025-09-14",
+      "heure": "14:00",
+      "statut": "en_attente",
+      "statut_paiement": "en_attente",
+      "montant": 20000,
+      "mode_paiement": "en_ligne"
+    },
+    {
+      "id": "a501",
+      "patientId": "1",
+      "patientName": "Pape Omar Gueye",
+      "medecinId": "6",
+      "medecinName": "Dr. Fall",
+      "specialite": "Ophtalmologie",
+      "date": "2025-09-11",
+      "heure": "12:30",
+      "statut": "confirme",
+      "statut_paiement": "paye",
+      "montant": 20000,
+      "mode_paiement": "en_ligne"
+    },
+    {
+      "id": "ef0d",
+      "patientId": "e930",
+      "patientName": "Falilou Ndiaye",
+      "medecinId": "4",
+      "medecinName": "Dr. Ndiaye",
+      "specialite": "Dermatologie",
+      "date": "2025-09-22",
+      "heure": "15:00",
+      "statut": "confirme",
+      "statut_paiement": "paye",
+      "montant": 20000,
+      "mode_paiement": "en_ligne"
+    }
+  ]
+}
